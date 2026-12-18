@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="ContabilFlow.API/ContabilFlow.API.csproj" />
-  <Project Path="ContabilFlow.Tests/ContabilFlow.Tests.csproj" Id="a4fef41e-8434-4047-abef-e5640e23213b" />
-</Solution>

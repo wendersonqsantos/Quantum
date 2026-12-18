@@ -1,8 +1,8 @@
-# ContabilFlow
+# Quantum
 
 **Sistema de gestão contábil para escritórios de contabilidade.**
 
-O ContabilFlow é um projeto de desenvolvimento de software voltado à gestão integrada de escritórios contábeis. Seu objetivo é centralizar processos administrativos, contábeis, fiscais e financeiros em uma única plataforma.
+O Quantum é um projeto de desenvolvimento de software voltado à gestão integrada de escritórios contábeis. Seu objetivo é centralizar processos administrativos, contábeis, fiscais e financeiros em uma única plataforma.
 
 O projeto está sendo desenvolvido com C# e ASP.NET Core, utilizando modelagem de domínio e regras de negócio para orientar sua evolução.
 
@@ -36,7 +36,7 @@ O sistema está sendo estruturado com base em princípios de organização de do
 
 ```mermaid
 flowchart TD
-    A[Usuários] --> B[ContabilFlow API]
+    A[Usuários] --> B[Quantum API]
 
     B --> C[Administração]
     B --> D[Clientes e Empresas]
@@ -90,13 +90,13 @@ flowchart TD
 ## 📂 Estrutura do projeto
 
 ```text
-ContabilFlow/
-└── ContabilFlow.API/
+Quantum/
+└── Quantum.API/
     ├── Domain/
     │   └── Administracao/
     ├── Tests/
     ├── Program.cs
-    └── ContabilFlow.API.csproj
+    └── Quantum.API.csproj
 ```
 
 *A estrutura será ampliada conforme a arquitetura e os módulos forem implementados.*
@@ -107,4 +107,4 @@ Construir uma plataforma contábil integrada, organizada, segura e preparada par
 
 ---
 
-**ContabilFlow — Tecnologia a serviço da contabilidade.**
+**Quantum — Tecnologia a serviço da contabilidade.**

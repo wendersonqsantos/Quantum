@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Quantum.API/Quantum.API.csproj" />
+  <Project Path="Quantum.Tests/Quantum.Tests.csproj" />
+</Solution>
