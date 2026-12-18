@@ -1,6 +1,8 @@
-﻿using ContabilFlow.API.Models;
-using ContabilFlow.API.Repositories;
-using System.Linq;
+﻿
+using ContabilFlow.API.Data;
+using ContabilFlow.API.Domain.Administracao;
+using ContabilFlow.API.Models;
+
 namespace ContabilFlow.API.Services;
 
 public class ClienteService
@@ -13,37 +15,37 @@ public class ClienteService
     }
 
     public async Task<Cliente> CadastrarAsync(
-    string nome,
-    string documento,
-    DateTime dataNascimento,
-    string email,
-    string telefone,
-    Endereco endereco)
+        EscritorioContabil escritorioContabil,
+        string nome,
+        string documento,
+        DateTime dataNascimento,
+        string email,
+        string telefone,
+        Endereco endereco)
     {
         if (string.IsNullOrWhiteSpace(documento))
-        {
             throw new ArgumentException("O documento é obrigatório.");
-        }
-
-        string documentoNumerico = new string(
-            documento.Where(char.IsDigit).ToArray()
-        );
-
-        if (await _repository.ExisteDocumentoAsync(documentoNumerico))
-        {
-            throw new InvalidOperationException(
-                "Já existe um cliente cadastrado com este CPF ou CNPJ."
-            );
-        }
 
         Cliente cliente = new Cliente(
+            escritorioContabil,
             nome,
-            documentoNumerico,
+            documento,
             dataNascimento,
             email,
             telefone,
-            endereco
-        );
+            endereco);
+
+        bool documentoExiste = await _repository.ExisteDocumentoAsync(
+        escritorioContabil.Id,
+        cliente.Documento
+);
+
+        if (documentoExiste)
+        {
+            throw new InvalidOperationException(
+                "Este documento já está cadastrado neste escritório.");
+        }
+        await _repository.AdicionarAsync(cliente);
 
         return cliente;
     }

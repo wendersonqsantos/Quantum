@@ -1,7 +1,16 @@
-﻿namespace ContabilFlow.API.Repositories;
+﻿
+using ContabilFlow.API.Models;
+using System.Threading.Tasks;
 
-public interface IClienteRepository
+namespace ContabilFlow.API.Data
 {
-    // Método para verificar se já existe um cliente com o mesmo documento
-    Task<bool> ExisteDocumentoAsync(string documento);
+    public interface IClienteRepository
+    {
+        Task<bool> ExisteDocumentoAsync(
+            int escritorioContabilId,
+            string documento
+        );
+
+        Task AdicionarAsync(Cliente cliente);
+    }
 }

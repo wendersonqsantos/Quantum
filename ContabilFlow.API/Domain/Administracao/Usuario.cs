@@ -2,6 +2,7 @@
 using System;
 using System.Net.Mail;
 using System.Text.RegularExpressions;
+using System.Collections.Generic;
 
 namespace ContabilFlow.API.Domain.Administracao
 {
@@ -11,6 +12,8 @@ namespace ContabilFlow.API.Domain.Administracao
         public int Id { get; private set; }
 
         public int EscritorioContabilId { get; private set; }
+        public ICollection<UsuarioPerfil> UsuariosPerfis { get; private set; }
+     = [];
 
         public EscritorioContabil EscritorioContabil
         {

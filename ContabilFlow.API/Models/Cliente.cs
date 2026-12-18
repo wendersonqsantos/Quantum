@@ -1,6 +1,8 @@
 ﻿
 using System;
 using System.Linq;
+using ContabilFlow.API.Domain.Administracao;
+using ContabilFlow.API.Domain.Shared;
 
 namespace ContabilFlow.API.Models
 {
@@ -8,6 +10,9 @@ namespace ContabilFlow.API.Models
     {
         // Identificação
         public int Id { get; set; }
+        public int EscritorioContabilId { get; private set; }
+
+        public EscritorioContabil EscritorioContabil { get; private set; }
         public string Nome { get; private set; }
         public string Documento { get; private set; } = string.Empty;
         public TipoPessoa TipoPessoa { get; private set; }
@@ -26,13 +31,24 @@ namespace ContabilFlow.API.Models
 
         // Construtor
         public Cliente(
-            string nome,
-            string documento,
-            DateTime dataNascimento,
-            string email,
-            string telefone,
-            Endereco endereco)
+    EscritorioContabil escritorioContabil,
+    string nome,
+    string documento,
+    DateTime dataNascimento,
+    string email,
+    string telefone,
+    Endereco endereco)
         {
+            if (escritorioContabil == null)
+                throw new ArgumentNullException(nameof(escritorioContabil));
+
+            if (escritorioContabil.Status != StatusEscritorio.Ativo)
+                throw new InvalidOperationException(
+                    "Não é possível cadastrar clientes em um escritório inativo.");
+
+            EscritorioContabil = escritorioContabil;
+            EscritorioContabilId = escritorioContabil.Id;
+
             Nome = nome;
             DataNascimento = dataNascimento;
             Email = email;
@@ -96,6 +112,7 @@ namespace ContabilFlow.API.Models
 
         //  Alterar documento
 
+
         public void AlterarDocumento(string novoDocumento)
         {
             if (!string.IsNullOrEmpty(Documento))
@@ -105,13 +122,28 @@ namespace ContabilFlow.API.Models
             if (string.IsNullOrWhiteSpace(novoDocumento))
                 throw new ArgumentException("O documento é obrigatório.");
 
-            string numeroDocumento = new string(
-                novoDocumento.Where(char.IsDigit).ToArray());
+            string documento = novoDocumento.Trim().ToUpperInvariant();
 
-            TipoPessoa = IdentificarTipoPessoa(numeroDocumento);
+            string alfanumerico = new string(
+                documento.Where(char.IsAsciiLetterOrDigit).ToArray());
 
-            Documento = numeroDocumento;
+            if (alfanumerico.Length == 11 &&
+                alfanumerico.All(char.IsAsciiDigit))
+            {
+                Documento = ValidacaoDocumento.ValidarEObterCPF(novoDocumento);
+                TipoPessoa = TipoPessoa.PessoaFisica;
+            }
+            else if (alfanumerico.Length == 14)
+            {
+                Documento = ValidacaoDocumento.ValidarEObterCNPJ(novoDocumento);
+                TipoPessoa = TipoPessoa.PessoaJuridica;
+            }
+            else
+            {
+                throw new ArgumentException("CPF ou CNPJ inválido.");
+            }
         }
+
         // Validação de CPF
         private bool ValidarCPF(string cpf)
         {

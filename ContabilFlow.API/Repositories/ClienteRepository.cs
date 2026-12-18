@@ -1,16 +1,24 @@
-﻿using ContabilFlow.API.Models;
+﻿
+using ContabilFlow.API.Data;
+using ContabilFlow.API.Models;
 
 namespace ContabilFlow.API.Repositories;
 
 public class ClienteRepository : IClienteRepository
 {
-    public async Task<bool> ExisteDocumentoAsync(string documento)
+    public Task<bool> ExisteDocumentoAsync(
+        int escritorioContabilId,
+        string documento)
     {
-        // Futuramente faremos a consulta no SQL Server.
-
-        await Task.CompletedTask;
-
-        return false;
+        throw new NotImplementedException(
+            "Consulta de documentos ainda não implementada."
+        );
     }
-    
+
+    public Task AdicionarAsync(Cliente cliente)
+    {
+        throw new NotImplementedException(
+            "Persistência de clientes ainda não implementada."
+        );
+    }
 }

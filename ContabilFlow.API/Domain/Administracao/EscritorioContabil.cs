@@ -3,11 +3,13 @@ using System;
 using System.Linq;
 using System.Net.Mail;
 using System.Text.RegularExpressions;
+using ContabilFlow.API.Domain.Shared;
 
 namespace ContabilFlow.API.Domain.Administracao
 {
     public class EscritorioContabil
     {
+        
         // Identificação
         public int Id { get; private set; }
 
@@ -44,7 +46,7 @@ namespace ContabilFlow.API.Domain.Administracao
         {
             RazaoSocial = ValidarNome(razaoSocial);
             NomeFantasia = nomeFantasia?.Trim() ?? string.Empty;
-            CNPJ = ValidarCNPJ(cnpj);
+            CNPJ = ValidacaoDocumento.ValidarEObterCNPJ(cnpj);
             Email = ValidarEmail(email);
             Telefone = ValidarTelefone(telefone);
 
@@ -53,6 +55,7 @@ namespace ContabilFlow.API.Domain.Administracao
             DataCriacao = DateTimeOffset.UtcNow;
         }
 
+       
         // Atualização cadastral
 
         public void AtualizarDados(
@@ -147,80 +150,6 @@ namespace ContabilFlow.API.Domain.Administracao
                 );
 
             return nome.Trim();
-        }
-
-        private static string ValidarCNPJ(string cnpj)
-        {
-            if (string.IsNullOrWhiteSpace(cnpj))
-                throw new ArgumentException("CNPJ obrigatório.");
-
-            string valor = cnpj
-                .Trim()
-                .ToUpperInvariant();
-
-            valor = Regex.Replace(valor, @"[./\-\s]", "");
-
-            if (valor.Length != 14)
-                throw new ArgumentException(
-                    "O CNPJ deve possuir 14 caracteres."
-                );
-
-            if (!valor.Take(12).All(char.IsAsciiLetterOrDigit)
-                || !valor.Skip(12).All(char.IsAsciiDigit))
-                throw new ArgumentException(
-                    "Formato de CNPJ inválido."
-                );
-
-            if (valor.Distinct().Count() == 1)
-                throw new ArgumentException(
-                    "CNPJ inválido."
-                );
-
-            int primeiroDV = CalcularDigitoVerificador(
-                valor.Substring(0, 12)
-            );
-
-            int segundoDV = CalcularDigitoVerificador(
-                valor.Substring(0, 12) + primeiroDV
-            );
-
-            string digitosCalculados =
-                $"{primeiroDV}{segundoDV}";
-
-            if (valor.Substring(12, 2) != digitosCalculados)
-                throw new ArgumentException(
-                    "Os dígitos verificadores do CNPJ são inválidos."
-                );
-
-            return valor;
-        }
-
-        private static int CalcularDigitoVerificador(
-            string valor)
-        {
-            int[] pesos =
-            {
-                2, 3, 4, 5, 6, 7, 8, 9
-            };
-
-            int soma = 0;
-            int peso = 0;
-
-            for (int i = valor.Length - 1; i >= 0; i--)
-            {
-                int numero = valor[i] - '0';
-
-                if (char.IsLetter(valor[i]))
-                    numero = valor[i] - 48;
-
-                soma += numero * pesos[peso];
-
-                peso = (peso + 1) % 8;
-            }
-
-            int resto = soma % 11;
-
-            return resto < 2 ? 0 : 11 - resto;
         }
 
         private static string ValidarEmail(string email)
