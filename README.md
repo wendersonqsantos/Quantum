@@ -1,109 +1,117 @@
 # Quantum
 
-**Sistema de gestão contábil para escritórios de contabilidade.**
+**Plataforma de gestão contábil para escritórios de contabilidade.**
 
-O Quantum é um projeto de desenvolvimento de software voltado à gestão integrada de escritórios contábeis. Seu objetivo é centralizar processos administrativos, contábeis, fiscais e financeiros em uma única plataforma.
+O **Quantum** é um projeto de desenvolvimento de software que busca centralizar e organizar processos administrativos e operacionais de escritórios contábeis em uma única plataforma.
 
-O projeto está sendo desenvolvido com C# e ASP.NET Core, utilizando modelagem de domínio e regras de negócio para orientar sua evolução.
+A solução está sendo construída com **C# e .NET**, começando pela modelagem do domínio, pelas regras de negócio e pelas validações. O desenvolvimento é incremental: os módulos são estruturados e testados antes da implementação das funcionalidades completas de API e persistência.
 
 ---
 
-## 🎯 Objetivos
+## Objetivos
 
-- Centralizar a gestão de clientes e empresas.
-- Organizar processos e rotinas contábeis.
-- Facilitar o controle de documentos e obrigações.
-- Gerenciar usuários e permissões de acesso.
-- Integrar atividades administrativas, fiscais e financeiras.
+- Centralizar o cadastro e a gestão de escritórios contábeis.
+- Organizar clientes, empresas e seus dados cadastrais.
+- Estruturar usuários, perfis e permissões de acesso.
+- Preparar a plataforma para apoiar rotinas contábeis, fiscais, trabalhistas e financeiras.
+- Evoluir com separação de responsabilidades, regras de negócio explícitas e testes automatizados.
 
-## 🧩 Módulos previstos
+## Escopo funcional
 
-| Módulo | Descrição |
+Os módulos abaixo representam o escopo planejado do produto. Nem todos estão implementados ainda.
+
+| Módulo | Escopo |
 |---|---|
-| Administração | Escritórios, usuários e permissões |
-| Clientes e Empresas | Cadastro e relacionamento |
-| Documentos | Gestão documental |
-| Contábil | Processos contábeis |
+| Administração | Escritórios contábeis, usuários e controle de acesso |
+| Clientes e Empresas | Cadastro e relacionamento com os escritórios |
+| Documentos | Organização e gestão documental |
+| Contábil | Apoio aos processos e rotinas contábeis |
 | Fiscal | Rotinas e obrigações fiscais |
-| Departamento Pessoal | Gestão de rotinas trabalhistas |
-| Tarefas e Obrigações | Controle de atividades e prazos |
+| Departamento Pessoal | Processos e rotinas trabalhistas |
+| Tarefas e Obrigações | Atividades, responsáveis e prazos |
 | Financeiro e Contratos | Gestão financeira e contratual |
 | Relatórios | Indicadores e informações gerenciais |
 
-## 🏗️ Arquitetura
+## Estado atual do desenvolvimento
 
-O sistema está sendo estruturado com base em princípios de organização de domínio e separação de responsabilidades.
+### Implementado no domínio
 
-```mermaid
-flowchart TD
-    A[Usuários] --> B[Quantum API]
+- **Escritório contábil:** dados cadastrais, validação de CNPJ, estados de situação e operações de ativação, suspensão, reativação e encerramento.
+- **Usuário:** vínculo com escritório, validações de nome, e-mail e telefone, controle de situação, ativação, bloqueio, desbloqueio, inativação e registro do último acesso.
+- **Cliente:** estrutura de cadastro vinculada a um escritório, identificação de pessoa física ou jurídica por CPF/CNPJ, dados de contato e endereço, além de ativação e inativação.
+- **Validação de documentos:** validações centralizadas para CPF e CNPJ.
+- **Perfil de acesso:** estrutura de cadastro, atualização e ativação/inativação, com vínculo ao escritório contábil.
+- **Associação usuário-perfil:** regras para permitir associação somente entre usuário ativo e perfil ativo do mesmo escritório.
 
-    B --> C[Administração]
-    B --> D[Clientes e Empresas]
-    B --> E[Documentos]
-    B --> F[Contábil e Fiscal]
-    B --> G[Departamento Pessoal]
-    B --> H[Tarefas e Obrigações]
-    B --> I[Financeiro e Contratos]
-    B --> J[Relatórios]
-```
+### Infraestrutura e API
 
-*Diagrama conceitual dos módulos previstos.*
+- Solução organizada em `Quantum.API` e `Quantum.Tests`.
+- Configuração inicial do ASP.NET Core Web API.
+- Swagger e OpenAPI configurados para o ambiente de desenvolvimento.
+- Entity Framework Core e provedor do SQL Server incluídos no projeto.
+- `QuantumDbContext` criado com conjuntos para usuários, perfis, permissões e associações usuário-perfil.
+- Chave primária composta configurada para a associação `UsuarioPerfil`.
 
-## 🛠️ Tecnologias
+### Testes
 
-**Atualmente utilizadas:**
-- C#
-- .NET 10
-- ASP.NET Core Web API
-- Visual Studio
-- Swagger / OpenAPI
-- Git e GitHub
+- Projeto de testes automatizados com xUnit.
+- **35 testes aprovados** na última execução registrada, cobrindo regras de domínio de escritórios, usuários, clientes e validação de documentos.
 
-**Planejadas:**
-- Entity Framework Core
-- Banco de dados relacional
-- ASP.NET Core Identity
-- Controle de autorização e permissões
+> O projeto ainda está em fase de construção. A API está configurada, mas ainda não possui controllers/endpoints publicados. A persistência de clientes também não está concluída; o repositório de clientes contém operações pendentes de implementação. As classes de permissão e associação perfil-permissão ainda são estruturas iniciais.
 
-## 📌 Estado atual do desenvolvimento
+## Tecnologias
 
-### Concluído
-- Estrutura inicial da API.
-- Configuração inicial do Swagger e OpenAPI.
-- Entidade `EscritorioContabil`.
-- Entidade `Usuario`.
-- Regras de negócio e validações iniciais.
-- Testes manuais dos principais comportamentos.
+| Tecnologia | Utilização |
+|---|---|
+| C# | Linguagem principal |
+| .NET 10 | Plataforma de desenvolvimento |
+| ASP.NET Core Web API | Base da API |
+| Entity Framework Core 10 | Mapeamento objeto-relacional |
+| SQL Server Provider | Provedor de banco de dados previsto |
+| Swagger / OpenAPI | Documentação e exploração da API |
+| xUnit | Testes automatizados |
+| Git e GitHub | Versionamento e hospedagem do código |
+| Visual Studio | Ambiente de desenvolvimento |
 
-### Em andamento
-- Revisão das validações da entidade `Usuario`.
-- Ampliação dos testes manuais.
-- Consolidação do domínio do módulo Administração.
-
-### Próximas etapas
-- Perfis de acesso.
-- Permissões de usuários.
-- Gestão de clientes e empresas.
-- Implementação dos demais módulos.
-
-## 📂 Estrutura do projeto
+## Organização da solução
 
 ```text
 Quantum/
-└── Quantum.API/
-    ├── Domain/
-    │   └── Administracao/
-    ├── Tests/
-    ├── Program.cs
-    └── Quantum.API.csproj
+├── Quantum.API/
+│   ├── Data/
+│   ├── Domain/
+│   │   ├── Administracao/
+│   │   └── Shared/
+│   ├── Infrastructure/
+│   │   └── Persistence/
+│   ├── Models/
+│   ├── Repositories/
+│   ├── Services/
+│   ├── Program.cs
+│   └── Quantum.API.csproj
+├── Quantum.Tests/
+│   ├── Domain/
+│   │   ├── Administracao/
+│   │   ├── Clientes/
+│   │   └── Shared/
+│   └── Quantum.Tests.csproj
+└── Quantum.slnx
 ```
 
-*A estrutura será ampliada conforme a arquitetura e os módulos forem implementados.*
+A estrutura será ampliada conforme os módulos e as camadas da aplicação evoluírem.
 
-## 🚀 Objetivo do projeto
+## Próximas etapas
 
-Construir uma plataforma contábil integrada, organizada, segura e preparada para evoluir conforme as necessidades dos escritórios de contabilidade.
+1. Consolidar e testar as regras de perfis de acesso.
+2. Implementar permissões e o relacionamento entre perfis e permissões.
+3. Finalizar o mapeamento e a configuração da persistência com Entity Framework Core e SQL Server.
+4. Implementar os repositórios e serviços com persistência real.
+5. Criar controllers e endpoints para expor os casos de uso pela API.
+6. Evoluir o módulo de clientes e avançar para os demais módulos do sistema.
+
+## Objetivo de longo prazo
+
+Construir uma plataforma contábil integrada, segura e evolutiva, capaz de apoiar a operação de escritórios de contabilidade em suas diferentes áreas.
 
 ---
 
