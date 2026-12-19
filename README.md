@@ -6,6 +6,7 @@
 
 Domínio contábil, cadastro de clientes e usuários, e controle de acesso por perfis.
 
+![CI](https://github.com/wendersonqsantos/Quantum/actions/workflows/ci.yml/badge.svg)
 ![Status](https://img.shields.io/badge/status-em_desenvolvimento-F59E0B?style=for-the-badge)
 ![.NET](https://img.shields.io/badge/.NET_10-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&logo=csharp&logoColor=white)
