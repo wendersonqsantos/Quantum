@@ -18,14 +18,14 @@ Domínio contábil, cadastro de clientes e usuários, e controle de acesso por p
 
 ## 💡 Sobre
 
-O Quantum nasceu da experiência de 12 anos em contabilidade: organizar a rotina de um escritório contábil em um sistema com regras de negócio claras. O desenvolvimento é incremental, e o foco atual está no domínio, na administração e no controle de acesso.
+O Quantum nasceu de mais de 10 anos de vivência contábil e administrativa (2011 a 2025): organizar a rotina de um escritório contábil em um sistema com regras de negócio claras. O desenvolvimento é incremental, e o foco atual está no domínio, na administração e no controle de acesso.
 
 ## ✨ Funcionalidades
 
 | Funcionalidade | Status |
 | --- | :---: |
-| Entidades e regras de escritórios, usuários e clientes | 🚧 |
-| Validação de CPF, CNPJ e dados cadastrais | 🚧 |
+| Entidades e regras de escritórios, usuários e clientes | ✅ |
+| Validação de CPF, CNPJ e dados cadastrais | ✅ |
 | Perfis de acesso e associação entre usuários e perfis | 🚧 |
 | Configuração inicial de ASP.NET Core, Swagger e OpenAPI | ✅ |
 | Persistência com Entity Framework Core e SQL Server | 🚧 |
@@ -34,6 +34,8 @@ O Quantum nasceu da experiência de 12 anos em contabilidade: organizar a rotina
 
 ✅ pronto · 🚧 em andamento · ⏳ planejado
 
+O projeto tem **35 testes automatizados com xUnit**, cobrindo validações de CPF/CNPJ e regras de cliente, usuário e escritório contábil. O **CI no GitHub Actions** roda restore, build e `dotnet test` a cada push e pull request.
+
 ## 🧰 Stack
 
 | Camada | Tecnologia |
@@ -41,13 +43,14 @@ O Quantum nasceu da experiência de 12 anos em contabilidade: organizar a rotina
 | API | ASP.NET Core Web API (.NET 10) |
 | Dados | Entity Framework Core + SQL Server |
 | Documentação | Swagger / OpenAPI |
-| Testes | xUnit |
+| Testes | xUnit (35 testes automatizados) |
+| CI | GitHub Actions (`dotnet test` em push e pull request) |
 
 ## 🗺️ Roadmap
 
 - [x] Estrutura da solution e configuração inicial da API
-- [ ] Domínio: escritórios, usuários e clientes
-- [ ] Validações de CPF e CNPJ
+- [x] Domínio inicial: entidades e regras de escritórios, usuários e clientes
+- [x] Validações de CPF e CNPJ, cobertas por testes
 - [ ] Perfis de acesso
 - [ ] Persistência completa com EF Core
 - [ ] Endpoints da API
@@ -55,7 +58,7 @@ O Quantum nasceu da experiência de 12 anos em contabilidade: organizar a rotina
 
 ## 🚀 Como rodar
 
-Pré-requisitos: .NET SDK e SQL Server.
+Pré-requisito: .NET SDK. Por enquanto a API roda **sem banco de dados**: a persistência com EF Core e SQL Server ainda está em andamento (o `DbContext` existe, mas ainda não está registrado, e não há migrations).
 
 ```bash
 git clone https://github.com/wendersonqsantos/Quantum.git
@@ -63,7 +66,7 @@ cd Quantum
 dotnet test
 ```
 
-Para executar a API, configure a connection string do SQL Server no `appsettings.Development.json` e rode `dotnet run --project <caminho-do-projeto-api>`. A documentação interativa abre em `/swagger`.
+Para executar a API, rode `dotnet run --project <caminho-do-projeto-api>`. A documentação interativa abre em `/swagger`, ainda **sem endpoints**, porque os controllers fazem parte da próxima etapa.
 
 ## 👤 Autor
 
