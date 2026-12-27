@@ -27,7 +27,7 @@ O Quantum nasceu de mais de 10 anos de vivência contábil e administrativa (201
 | Entidades e regras de escritórios, usuários e clientes | ✅ |
 | Validação de CPF, CNPJ e dados cadastrais | ✅ |
 | Perfis de acesso e associação entre usuários e perfis | 🚧 |
-| Configuração inicial de ASP.NET Core, Swagger e OpenAPI | ✅ |
+| Configuração inicial de ASP.NET Core e OpenAPI | ✅ |
 | Persistência com Entity Framework Core e SQL Server | 🚧 |
 | Endpoints da API | ⏳ |
 | Autenticação e autorização | ⏳ |
@@ -42,7 +42,6 @@ O projeto tem **35 testes automatizados com xUnit**, cobrindo validações de CP
 | --- | --- |
 | API | ASP.NET Core Web API (.NET 10) |
 | Dados | Entity Framework Core + SQL Server |
-| Documentação | Swagger / OpenAPI |
 | Testes | xUnit (35 testes automatizados) |
 | CI | GitHub Actions (`dotnet test` em push e pull request) |
 
@@ -51,6 +50,7 @@ O projeto tem **35 testes automatizados com xUnit**, cobrindo validações de CP
 - [x] Estrutura da solution e configuração inicial da API
 - [x] Domínio inicial: entidades e regras de escritórios, usuários e clientes
 - [x] Validações de CPF e CNPJ, cobertas por testes
+- [x] 35 testes automatizados com xUnit e CI no GitHub Actions
 - [ ] Perfis de acesso
 - [ ] Persistência completa com EF Core
 - [ ] Endpoints da API
@@ -66,7 +66,7 @@ cd Quantum
 dotnet test
 ```
 
-Para executar a API, rode `dotnet run --project <caminho-do-projeto-api>`. A documentação interativa abre em `/swagger`, ainda **sem endpoints**, porque os controllers fazem parte da próxima etapa.
+Para executar a API, rode `dotnet run --project Quantum.API`. Ela sobe em `http://localhost:5236`, ainda **sem endpoints**, porque os controllers fazem parte da próxima etapa.
 
 ## 👤 Autor
 
